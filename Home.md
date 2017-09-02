@@ -50,34 +50,24 @@ the Name property would return FieldDictionary["Name"] which may contain a value
 ## Synchronization
 1. Need to use a "label" concept to get all records that have a version => label
 2. To support deleted entities a datasource must have the ability to "mark" as deleted
-  2.A   I have chosen not to support the use of another datasource to determine if  
-    an entity has been deleted from a source datasource. For example, in previous  
-    versions we attempt to determine if entity in destination datasource (DSd) was  
-    deleted from source datasource (DSs) by finding entities in DSd that have  
-    values provided by DSs. The problem is when synchronizing multiple datasources  
-    this will only work if the entity existed in all datasources prior to being  
-    deleted - which can not be guaranteed.
+    1. I have chosen not to support the use of another datasource to determine if an entity has been deleted from a source datasource. For example, in previous versions we attempt to determine if entity in destination datasource (DSd) was deleted from source datasource (DSs) by finding entities in DSd that have values provided by DSs. The problem is when synchronizing multiple datasources this will only work if the entity existed in all datasources prior to being deleted - which can not be guaranteed.
     
 3. To synchronize  
-  3.A get a list of deleted entity keys from Source A and remove from Source B
-  3.B get a list of deleted entity keys from Source B and remove from Source A
-  3.C get a list of added entities in Source A and add to Source B
-  3.D get a list of added entities in Source B and add to Source A
-  3.E compare remaining entities & updated from latest version
+    1. get a list of deleted entity keys from Source A and remove from Source B
+    1. get a list of deleted entity keys from Source B and remove from Source A
+    1. get a list of added entities in Source A and add to Source B
+    1. get a list of added entities in Source B and add to Source A
+    1. compare remaining entities & updated from latest version
   
 4. Synchronization map is defined by two datasources and a list of "mapped" fields  
-  4.A "Mapped" fields represent the field name of source A and field name of Source B  
-  and a transformation function for each direction (A->B & B->A)
+    1. "Mapped" fields represent the field name of source A and field name of Source B and a transformation function for each direction (A->B & B->A)
    
 5. Need to use the map to know which field in Source A represents the key field from Source B and vice versa.
  
 6. Need to expose the ability to get an enumerable list of items marked for deletion from a datasource
 
 7. Need to expose the ability to get an enumerable list of items that have been added to a datasource
-  7.A Could do that by providing a Hashset of keys from one source and corresponding  
-  Hashset of representative values from the other source. Then use Except() to get  
-  entities that don't have a corresponding entity in the other source. This will only  
-  work after synchronizing deleted entities.
+    1. Could do that by providing a Hashset of keys from one source and corresponding Hashset of representative values from the other source. Then use Except() to get entities that don't have a corresponding entity in the other source. This will only work after synchronizing deleted entities.
 
 # Fixing Missing References
 1. The first missing reference had to do with a project on MSDN that was referenced in the project. Specifically, it had to do with the call of the function MSDN.Samples.ClaimsAuth.ClaimClientContext.GetAuthenticatedContext() in SharePointDataSource.cs.
@@ -87,10 +77,10 @@ I fixed the problem by downloading the project and copying all class files that 
 
 # Getting Started
 TODO: Guide users through getting your code up and running on their own system. In this section you can talk about:
-1.	Installation process
-2.	Software dependencies
-3.	Latest releases
-4.	API references
+1. Installation process
+2. Software dependencies
+3. Latest releases
+4. API references
 
 # Build and Test
 TODO: Describe and show how to build your code and run the tests. 
