@@ -84,6 +84,10 @@ TODO: Guide users through getting your code up and running on their own system. 
 
 # Build and Test
 TODO: Describe and show how to build your code and run the tests. 
+## References:
+This project uses a code from the following article: <https://msdn.microsoft.com/en-us/library/hh147177.aspx>
+The sample code from this project is used as a DLL to support the claims auth necessary for connecting to SharePoint
+
 
 # Contribute
 TODO: Explain how other users and developers can contribute to make your code better. 
